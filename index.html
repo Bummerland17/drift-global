@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drift — Find where to go next.</title>
+  <meta name="description" content="Curated international flight deals. Not the cheapest, just the best value — the routes a well-travelled friend would actually recommend." />
+  <meta property="og:title" content="Drift — Find where to go next." />
+  <meta property="og:description" content="Curated international flight deals with real value. Built by travellers, not algorithms." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://www.skyscanner.net/sttc/skyscanner-website-plugin/1/skyscanner-website-plugin.js" async></script>
+  <style>
+    :root {
+      --navy: #0d1521;
+      --navy-light: #131f30;
+      --navy-card: #162030;
+      --teal: #00d4aa;
+      --teal-dim: rgba(0, 212, 170, 0.15);
+      --teal-glow: rgba(0, 212, 170, 0.3);
+      --white: #ffffff;
+      --white-60: rgba(255,255,255,0.6);
+      --white-30: rgba(255,255,255,0.3);
+      --white-10: rgba(255,255,255,0.1);
+      --white-05: rgba(255,255,255,0.05);
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--navy);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 32px;
+      background: rgba(13, 21, 33, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--white-10);
+    }
+
+    .nav-logo {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--teal);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--white-60);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--teal); }
+
+    .nav-badge {
+      background: var(--teal-dim);
+      border: 1px solid var(--teal);
+      color: var(--teal);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    /* Grid texture background */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,212,170,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,170,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    /* Radial glow */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 400px;
+      background: radial-gradient(ellipse, rgba(0,212,170,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--teal);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--white-60);
+      max-width: 520px;
+      margin: 0 auto 48px;
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      text-align: center;
+    }
+    .stat-num {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--teal);
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--white-60);
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--white-30);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      animation: bounce 2.5s ease-in-out infinite;
+    }
+
+    .scroll-hint::after {
+      content: '';
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--white-30), transparent);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ── SECTION WRAPPER ── */
+    section {
+      padding: 80px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      color: var(--white-60);
+      font-size: 1rem;
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+
+    /* ── WIDGET SECTION ── */
+    .widget-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .widget-wrapper {
+      background: var(--navy-card);
+      border: 1px solid var(--white-10);
+      border-radius: 20px;
+      padding: 32px;
+      overflow: hidden;
+    }
+
+    .widget-header {
+      margin-bottom: 24px;
+    }
+
+    .widget-header h2 {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .widget-header p {
+      color: var(--white-60);
+      font-size: 0.875rem;
+    }
+
+    /* Skyscanner widget overrides */
+    .skyscanner-widget {
+      min-height: 100px;
+    }
+
+    /* ── ROUTE CARDS ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .route-card {
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--white-10);
+      border-radius: 16px;
+      padding: 24px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .route-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--teal), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .route-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,212,170,0.2);
+      border-color: rgba(0,212,170,0.3);
+    }
+
+    .route-card:hover::before { opacity: 1; }
+
+    .card-route {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: -0.2px;
+    }
+
+    .card-price {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+
+    .card-price span {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      color: var(--white-60);
+      font-weight: 400;
+      margin-left: 4px;
+    }
+
+    .card-hook {
+      color: var(--white-60);
+      font-size: 0.875rem;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+
+    .card-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .pill-months {
+      background: rgba(255,255,255,0.08);
+      color: var(--white-60);
+      border: 1px solid var(--white-10);
+    }
+
+    .pill-visa-free {
+      background: rgba(0,212,170,0.12);
+      color: var(--teal);
+      border: 1px solid rgba(0,212,170,0.3);
+    }
+
+    .pill-visa-arrival {
+      background: rgba(255,193,7,0.1);
+      color: #ffc107;
+      border: 1px solid rgba(255,193,7,0.3);
+    }
+
+    .pill-visa-required {
+      background: rgba(255,100,100,0.1);
+      color: #ff6464;
+      border: 1px solid rgba(255,100,100,0.3);
+    }
+
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--teal);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: gap 0.2s;
+    }
+
+    .card-cta:hover { gap: 10px; }
+
+    .card-cta svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.2s;
+    }
+
+    .card-cta:hover svg { transform: translateX(2px); }
+
+    /* ── DEAL ALERT ── */
+    .alert-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    .alert-box {
+      background: linear-gradient(135deg, rgba(0,212,170,0.08), rgba(0,212,170,0.03));
+      border: 1px solid rgba(0,212,170,0.25);
+      border-radius: 24px;
+      padding: 56px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .alert-box::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(0,212,170,0.15), transparent 70%);
+    }
+
+    .alert-box::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -60px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(0,212,170,0.1), transparent 70%);
+    }
+
+    .alert-icon {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+    }
+
+    .alert-box h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .alert-box p {
+      color: var(--white-60);
+      font-size: 0.95rem;
+      margin-bottom: 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .alert-form {
+      display: flex;
+      gap: 12px;
+      max-width: 660px;
+      margin: 0 auto 16px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .alert-form input {
+      flex: 1;
+      min-width: 120px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid var(--white-10);
+      border-radius: 10px;
+      padding: 14px 18px;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .alert-form input::placeholder { color: var(--white-30); }
+
+    .alert-form input:focus {
+      border-color: rgba(0,212,170,0.5);
+      background: rgba(255,255,255,0.1);
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: #0d1521;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #00e8bb;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(0,212,170,0.35);
+    }
+
+    .alert-note {
+      font-size: 0.78rem;
+      color: var(--white-30);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── ROUTE HACKS ── */
+    .hacks-section {
+      background: var(--navy-light);
+    }
+
+    .hacks-section section {
+      max-width: 1200px;
+    }
+
+    .hacks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .hack-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--white-10);
+      border-radius: 14px;
+      padding: 24px;
+      transition: border-color 0.2s;
+    }
+
+    .hack-card:hover {
+      border-color: rgba(0,212,170,0.25);
+    }
+
+    .hack-icon {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+
+    .hack-card h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .hack-card p {
+      color: var(--white-60);
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--white-10);
+      padding: 48px 24px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      color: var(--teal);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .footer-links a {
+      color: var(--white-60);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--teal); }
+
+    .footer-note {
+      color: var(--white-30);
+      font-size: 0.78rem;
+      line-height: 1.7;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .footer-note a {
+      color: var(--white-60);
+      text-decoration: none;
+    }
+
+    .footer-note a:hover { color: var(--teal); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--white-05);
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 640px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+
+      .hero { padding: 100px 20px 60px; }
+
+      .widget-wrapper { padding: 20px 16px; }
+
+      .alert-box { padding: 36px 24px; }
+      .alert-form { flex-direction: column; }
+      .alert-form input, .btn-primary { width: 100%; }
+
+      section { padding: 60px 20px; }
+    }
+
+    /* ── VISA NOTE TOOLTIP-STYLE ── */
+    .visa-note {
+      font-size: 0.68rem;
+      color: var(--white-30);
+      margin-top: 4px;
+    }
+
+    /* Skyscanner widget dark theme hints */
+    [data-skyscanner-website-plugin] {
+      color-scheme: dark;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">drift</a>
+    <ul class="nav-links">
+      <li><a href="#search">Search</a></li>
+      <li><a href="#routes">Best Routes</a></li>
+      <li><a href="#alerts">Deal Alerts</a></li>
+      <li><a href="#hacks">Route Hacks</a></li>
+      <li><a href="https://bummerland17.github.io/drift" target="_blank" rel="noopener">Africa Edition ↗</a></li>
+    </ul>
+    <span class="nav-badge">Global</span>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <p class="hero-eyebrow">International flight deals, curated by travellers</p>
+    <h1>Find where to<br><em>go next.</em></h1>
+    <p class="hero-sub">Not another flight search engine. This is the route your well-travelled friend would actually recommend — the ones where the price-to-experience ratio is genuinely exceptional.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">14</div>
+        <div class="stat-label">Curated routes</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Continents covered</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">$20</div>
+        <div class="stat-label">Lowest route from</div>
+      </div>
+    </div>
+    <div class="scroll-hint">Search below</div>
+  </header>
+
+  <!-- SKYSCANNER WIDGET -->
+  <div class="widget-section" id="search">
+    <div class="widget-wrapper">
+      <div class="widget-header">
+        <h2>Search any route, live prices</h2>
+        <p>Powered by Skyscanner — real availability, real fares, no markup.</p>
+      </div>
+      <div
+        class="skyscanner-widget"
+        data-skyscanner-website-plugin
+        data-locale="en-US"
+        data-market="US"
+        data-currency="USD"
+        data-origin-name="Anywhere"
+        data-destination-name="Anywhere"
+        data-flight-type="return"
+      ></div>
+    </div>
+  </div>
+
+  <!-- BEST VALUE ROUTES -->
+  <section id="routes">
+    <p class="section-label">Curated picks</p>
+    <h2 class="section-title">Best value routes right now</h2>
+    <p class="section-sub">These aren't the cheapest flights in the world. They're the routes where price, experience, and ease of travel line up in a way that's genuinely rare.</p>
+
+    <div class="cards-grid">
+
+      <!-- 1 -->
+      <div class="route-card">
+        <div class="card-route">🇵🇹 Lisbon → 🇺🇸 New York</div>
+        <div class="card-price">$350–500 <span>return</span></div>
+        <div class="card-hook">"Europe's best kept secret for transatlantic flights — TAP Air Portugal prices this route like they want to fill seats."</div>
+        <div class="card-meta">
+          <span class="pill pill-months">📅 Oct – Apr</span>
+          <span class="pill pill-visa-free">✓ Visa-free (most EU/US)</span>
+        </div>
+        <p class="visa-note">Visa status varies by passport</p>
+        <a class="card-cta" href="https://www.skyscanner.net/transport/flights/lis/nyca/" target="_blank" rel="noopener">
+          Search this route
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <!-- 2 -->
+      <div class="route-card">
+        <div class="card-route">🇹🇭 Bangkok → 🇮🇩 Bali</div>
+        <div class="card-price">$40–80 <span>return</span></div>
+        <div class="card-hook">"Two of Asia's best destinations, one cheap hop. AirAsia links these two cities like a suburban bus route."</div>
+        <div class="card-meta">
+          <span class="pill pill-months">📅 May – Aug</span>
+          <span class="pill pill-visa-arrival">⬤ Visa on arrival</span>
+        </div>
+        <p class="visa-note">Visa status varies by passport</p>
+        <a class="card-cta" href="https://www.skyscanner.net/transport/flights/bkkt/dps/" target="_blank" rel="noopener">
+          Search this route
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <!-- 3 -->
+      <div class="route-card">
+        <div class="card-route">🇦🇪 Dubai → 🌍 Africa (multiple)</div>
+        <div class="card-price">$150–300 <span>return</span></div>
+        <div class="card-hook">"Emirates' massive DXB hub makes a surprising number of African cities accessible for what you'd pay for a domestic flight elsewhere."</div>
+        <div class="card-meta">
+          <span class="pill pill-months">📅 Nov – Feb</span>
+          <span class="pill pill-visa-arrival">⬤ Varies by destination</span>
+        </div>
+        <p class="visa-note">Visa status varies by passport</p>
+        <a class="card-cta" href="https://www.skyscanner.net/transport/flights/dxb/anywhere/" target="_blank" rel="noopener">
+          Search this route
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <!-- 4 -->
+      <div class="route-card">
+        <div class="card-route">🇨🇴 Medellín → 🇺🇸 New York</div>
+        <div class="card-price">$250–400 <span>return</span></div>
+        <div class="card-hook">"Colombia's transformation city with direct Avianca connections to JFK — and fares that haven't caught up with how good Medellín has become."</div>
+        <div class="card-meta">
+          <span class="pill pill-months">📅 Jan – Mar</span>
+          <span class="pill pill-visa-free">✓ 90 days visa-free (many passports)</span>
+        </div>
+        <p class="visa-note">Visa status varies by passport</p>
+        <a class="card-cta" href="https://www.skyscanner.net/transport/flights/mde/nyca/" target="_blank" rel="noopener">
+          Search this route
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <!-- 5 -->
+      <div class="route-card">
+        <div class="card-route">🇵🇱 Warsaw → 🇬🇧 London</div>
+        <div class="card-price">$20–60 <span>return</span></div>
+        <div class="card-hook">"Ryanair and Wizz Air have turned this into one of Europe's most competitive routes. You'll spend more on the Tube from Heathrow."</div>
+        <div class="card-meta">
+          <span class="pill pill-months">📅 Year-round</span>
+          <span class="pill pill-visa-free">✓ Visa-free (EU/EEA)</span>
+        </div>
+        <p class="visa-note">Visa status varies by passport</p>
+        <a class="card-cta" href="https://www.skyscanner.net/transport/flights/waw/lond/" target="_blank" rel="noopener">
+          Search this route
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <!-- 6 -->
+      <div class="route-card">
+        <div class="card-route">🇲🇦 Casablanca → 🇫🇷 Paris</div>
+        <div class="card-price">$80–150 <span>return</span></div>
+        <div class="card-hook">"Morocco to France in 3 hours, for less than a Paris restaurant dinner. Royal Air Maroc and Transavia price this aggressively."</div>
+        <div class="card-meta">
+          <span class="pill pill-months">📅 Sep – Nov</span>
+          <span class="pill pill-visa-required">⚠ Schengen visa required (some)</span>
+        </div>
+        <p class="visa-note">Visa status varies by passport</p>
+        <a class="card-cta" href="https://www.skyscanner.net/transport/flights/casa/pari/" target="_blank" rel="noopener">
+          Search this route
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <!-- 7 -->
+      <div class="route-card">
+        <div class="card-route">🇳🇦 Windhoek → 🇿🇦 Cape Town</div>
+        <div class="card-price">$120–200 <span>return</span></div>
+        <div class="card-hook">"Southern Africa's most underrated short hop — desert landscapes to ocean city in under 2 hours, with fares that make it an easy add-on."</div>
+        <div class="card-meta">
+          <span class="pill pill-months">📅 Apr – Sep</span>
+          <span class="pill pill-visa-free">✓ Visa-free (SADC passports)</span>
+        </div>
+        <p class="visa-note">Visa status varies by passport</p>
+        <a class="card-cta" href="https://www.skyscanner.net/transport/flights/wdh/cpt/" target="_blank" rel="noopener">
+          Search this route
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <!-- 8 -->
+      <div class="route-card">
+        <div class="card-route">🇰🇪 Nairobi → 🇳🇱 Amsterdam</div>
+        <div class="card-price">$450–650 <span>return</span></div>
+        <div class="card-hook">"KLM's Nairobi route is the cleanest direct shot from East Africa to Europe — no Abu Dhabi layover, no chaos, just a direct flight at a price that works."</div>
+        <div class="card-meta">
+          <span class="pill pill-months">📅 Jun – Aug</span>
+          <span class="pill pill-visa-required">⚠ Schengen visa required</span>
+        </div>
+        <p class="visa-note">Visa status varies by passport</p>
+        <a class="card-cta" href="https://www.skyscanner.net/transport/flights/nbo/ams/" target="_blank" rel="noopener">
+          Search this route
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <!-- 9 -->
+      <div class="route-card">
+        <div class="card-route">🇯🇵 Tokyo → 🇰🇷 Seoul</div>
+        <div class="card-price">$60–120 <span>return</span></div>
+        <div class="card-hook">"Asia's most underrated budget route — two world-class food cities, two completely different vibes, one price that barely registers."</div>
+        <div class="card-meta">
+          <span class="pill pill-months">📅 Mar – May, Oct – Nov</span>
+          <span class="pill pill-visa-free">✓ Visa-free (most passports)</span>
+        </div>
+        <p class="visa-note">Visa status varies by passport</p>
+        <a class="card-cta" href="https://www.skyscanner.net/transport/flights/tyoa/sel/" target="_blank" rel="noopener">
+          Search this route
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <!-- 10 -->
+      <div class="route-card">
+        <div class="card-route">🇬🇪 Tbilisi → 🇹🇷 Istanbul</div>
+        <div class="card-price">$50–100 <span>return</span></div>
+        <div class="card-hook">"The Caucasus-Turkey connection almost nobody talks about — two of the most food-obsessed cities in the world, linked by a 2-hour flight that costs nothing."</div>
+        <div class="card-meta">
+          <span class="pill pill-months">📅 May – Oct</span>
+          <span class="pill pill-visa-free">✓ Visa-free (Georgia passport + most)</span>
+        </div>
+        <p class="visa-note">Visa status varies by passport</p>
+        <a class="card-cta" href="https://www.skyscanner.net/transport/flights/tbs/ist/" target="_blank" rel="noopener">
+          Search this route
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <!-- 11 -->
+      <div class="route-card">
+        <div class="card-route">🇵🇪 Lima → 🇺🇸 Miami</div>
+        <div class="card-price">$250–380 <span>return</span></div>
+        <div class="card-hook">"South America's cleanest US gateway — LATAM and American both serve this route, which keeps fares honest. Lima is also quietly one of the world's best food cities."</div>
+        <div class="card-meta">
+          <span class="pill pill-months">📅 Jun – Aug</span>
+          <span class="pill pill-visa-free">✓ No visa (US citizens); ESTA/visa for others</span>
+        </div>
+        <p class="visa-note">Visa status varies by passport</p>
+        <a class="card-cta" href="https://www.skyscanner.net/transport/flights/lim/mia/" target="_blank" rel="noopener">
+          Search this route
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <!-- 12 -->
+      <div class="route-card">
+        <div class="card-route">🇲🇾 Kuala Lumpur → 🌏 Southeast Asia</div>
+        <div class="card-price">$30–100 <span>return</span></div>
+        <div class="card-hook">"AirAsia's home base makes KLIA one of the world's most efficient budget hubs. Bali, Bangkok, Ho Chi Minh, Colombo — all accessible for pocket change."</div>
+        <div class="card-meta">
+          <span class="pill pill-months">📅 Year-round</span>
+          <span class="pill pill-visa-arrival">⬤ Varies by destination</span>
+        </div>
+        <p class="visa-note">Visa status varies by passport</p>
+        <a class="card-cta" href="https://www.skyscanner.net/transport/flights/kul/anywhere/" target="_blank" rel="noopener">
+          Search this route
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <!-- 13 -->
+      <div class="route-card">
+        <div class="card-route">🇧🇷 São Paulo → 🇵🇹 Lisbon</div>
+        <div class="card-price">$400–600 <span>return</span></div>
+        <div class="card-hook">"The language bridge between continents. TAP and LATAM compete directly on this route, and the prices show it. GRU to LIS is one of South America's best long-haul deals."</div>
+        <div class="card-meta">
+          <span class="pill pill-months">📅 Oct – Dec</span>
+          <span class="pill pill-visa-free">✓ Visa-free (Brazil/EU passports)</span>
+        </div>
+        <p class="visa-note">Visa status varies by passport</p>
+        <a class="card-cta" href="https://www.skyscanner.net/transport/flights/gru/lis/" target="_blank" rel="noopener">
+          Search this route
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <!-- 14 -->
+      <div class="route-card">
+        <div class="card-route">🇮🇳 Mumbai → 🇬🇧 London</div>
+        <div class="card-price">$380–580 <span>return</span></div>
+        <div class="card-hook">"One of the world's most-flown routes, which means fierce competition and honest pricing. Air India's direct flight is genuinely good value for a 9-hour transcon."</div>
+        <div class="card-meta">
+          <span class="pill pill-months">📅 Nov – Jan</span>
+          <span class="pill pill-visa-required">⚠ UK visa required (most)</span>
+        </div>
+        <p class="visa-note">Visa status varies by passport</p>
+        <a class="card-cta" href="https://www.skyscanner.net/transport/flights/bom/lond/" target="_blank" rel="noopener">
+          Search this route
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DEAL ALERTS -->
+  <div class="alert-section" id="alerts">
+    <div class="alert-box">
+      <div class="alert-icon">✈️</div>
+      <h2>Get a deal alert on your route</h2>
+      <p>Tell us where you want to go. We check prices weekly and reach out manually when something looks genuinely good.</p>
+      <form class="alert-form" id="alertForm">
+        <input type="text" id="fromCity" placeholder="From (e.g. Nairobi)" required />
+        <input type="text" id="toCity" placeholder="To (e.g. Amsterdam)" required />
+        <input type="email" id="alertEmail" placeholder="Your email" required />
+        <button type="submit" class="btn-primary">Alert me →</button>
+      </form>
+      <p class="alert-note">We check prices weekly and email you manually when something looks good. No spam, no automation — just a real human eye on prices. Unsubscribe anytime by replying "stop".</p>
+    </div>
+  </div>
+
+  <!-- ROUTE HACKS -->
+  <div class="hacks-section">
+    <section id="hacks">
+      <p class="section-label">Hard-won knowledge</p>
+      <h2 class="section-title">Route hacks that actually work</h2>
+      <p class="section-sub">Not "book in advance" platitudes. Specific tricks that consistently shave real money off real routes.</p>
+
+      <div class="hacks-grid">
+
+        <div class="hack-card">
+          <div class="hack-icon">🌍</div>
+          <h3>Flying from Africa? Hub through Addis or Doha.</h3>
+          <p>Ethiopian Airlines (ADD) and Qatar Airways (DOH) both offer routing through their hubs that often undercuts direct routes by 30–40%. Nairobi to New York via Addis is frequently cheaper than routing through Heathrow.</p>
+        </div>
+
+        <div class="hack-card">
+          <div class="hack-icon">🇵🇹</div>
+          <h3>Lisbon is North America's cheapest European entry point.</h3>
+          <p>Fly into LIS instead of London or Paris. Once in Lisbon, a train or cheap bus gets you to Madrid (2.5h), Porto (3h), or Seville (5h). You'll likely save $100–200 on the transatlantic leg alone.</p>
+        </div>
+
+        <div class="hack-card">
+          <div class="hack-icon">📅</div>
+          <h3>The 6–8 week booking window is real.</h3>
+          <p>Booking too far in advance means paying business-route prices. Too late and you're paying panic prices. The sweet spot for most international routes is 6–8 weeks out — consistently $50–150 cheaper than either extreme.</p>
+        </div>
+
+        <div class="hack-card">
+          <div class="hack-icon">📆</div>
+          <h3>Tuesday and Wednesday departures. Every time.</h3>
+          <p>Airlines fill planes differently through the week. Tuesday and Wednesday departures are consistently $30–80 cheaper than the same route on Friday or Sunday. The difference is real, it's consistent, and most people ignore it.</p>
+        </div>
+
+        <div class="hack-card">
+          <div class="hack-icon">🔀</div>
+          <h3>Split your long-haul at a budget hub.</h3>
+          <p>Instead of one expensive direct, book two cheaper legs through a budget airline hub: Kuala Lumpur for Southeast Asia, Lisbon for the Atlantic, or Dubai for Africa and South Asia. Yes, you'll have a layover. The savings often make it worth it.</p>
+        </div>
+
+        <div class="hack-card">
+          <div class="hack-icon">🗓️</div>
+          <h3>Check prices in the destination country's currency.</h3>
+          <p>Many airlines price tickets lower in the local market. A flight from London to Tokyo can cost less when searched in JPY from a Japanese IP. Use a VPN set to the destination country and compare — the difference can be surprising.</p>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">drift</div>
+    <div class="footer-links">
+      <a href="#search">Search flights</a>
+      <a href="#routes">Best routes</a>
+      <a href="#alerts">Deal alerts</a>
+      <a href="#hacks">Route hacks</a>
+      <a href="https://bummerland17.github.io/drift" target="_blank" rel="noopener">Africa Edition ↗</a>
+      <a href="https://bummerland17.github.io/veldt" target="_blank" rel="noopener">Built by Veldt ↗</a>
+    </div>
+    <p class="footer-note">
+      We may earn a small commission when you book through our links. It costs you nothing extra.<br />
+      Price ranges shown are typical estimates — actual fares vary by date, season, and availability.<br />
+      Always verify visa requirements before booking.
+    </p>
+  </footer>
+
+  <script>
+    // Deal alert form — mailto handler
+    document.getElementById('alertForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const from = document.getElementById('fromCity').value.trim();
+      const to = document.getElementById('toCity').value.trim();
+      const email = document.getElementById('alertEmail').value.trim();
+
+      if (!from || !to || !email) return;
+
+      const subject = encodeURIComponent(`Drift Deal Alert: ${from} → ${to}`);
+      const body = encodeURIComponent(`Email: ${email}\nRoute: ${from} → ${to}\n\nPlease alert me when fares drop on this route.`);
+      const mailto = `mailto:hello@pantrymate.net?subject=${subject}&body=${body}`;
+
+      window.location.href = mailto;
+    });
+
+    // Smooth reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.route-card, .hack-card').forEach(card => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(24px)';
+      card.style.transition = 'opacity 0.5s ease, transform 0.5s ease, box-shadow 0.25s ease, border-color 0.25s ease';
+      observer.observe(card);
+    });
+  </script>
+
+</body>
+</html>
